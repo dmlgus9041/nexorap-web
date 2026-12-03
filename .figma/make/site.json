@@ -1,0 +1,10 @@
+{
+  "description": "A responsive gaming portal for browsing player profiles and rankings, signing in or registering, and launching the game on mobile with clear guidance for PC users.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
