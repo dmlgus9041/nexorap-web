@@ -1,4 +1,5 @@
 import axios from "axios";
+import api from "../../api/axios"
 import { useState } from "react";
 
 // TODO : 유효성 검사, 회원가입 실패 후 처리, 성공 후 처리 디자인
@@ -23,7 +24,7 @@ export default function SignupForm() {
   const handleSubmit = async (e: any) => {
     e.preventDefault();
 
-    const response = await axios.post("https://nexorap.kro.kr/api/v1/auth/signup", {
+    const response = await api.post("/auth/signup", {
       email: formData.email,
       password: formData.password,
       passwordConfirm: formData.passwordConfirm,
@@ -43,7 +44,8 @@ export default function SignupForm() {
         <span>CREATE ACCOUNT</span>
         <span>NEW RUNNER</span>
       </div>
-      <form className="auth-form signup-page-form" onSubmit={handleSubmit}>
+      <form className="auth-form signup-page-form"
+        onSubmit={handleSubmit}>
         <label>
           닉네임
           <input
