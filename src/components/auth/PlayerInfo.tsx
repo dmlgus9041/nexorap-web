@@ -5,40 +5,26 @@ import { useState } from "react";
 import api from "../../api/axios";
 import { useEffect } from "react";
 
-export default function PlayerInfo({
-    nickname,
-    avatar,
-    rank,
-    score,
-}: {
-    nickname: string;
-    avatar: string | null;
-    rank: number;
-    score: number;
-}) {
+export default function PlayerInfo({ }) {
+    const { user } = useAuth();
+
     const [myRanking, setMyRanking] = useState(null);
     const [myScore, setMyScore] = useState(0);
-    const [myProfileImage, setMyProfileTmage] = useState(null);
-
 
     useEffect(() => {
         (async () => {
             const response = await api.get("/rankings?mode");
             setMyRanking(response.data.myRanking.rank);
             setMyScore(response.data.myRanking.bestScore);
-            setMyProfileTmage(response.data.myRanking.profileImageUrl);
 
         })();
     }, []);
 
-
-
-    const { user } = useAuth();
     return (
         <>
             <div className="player-identity">
-                <span className={`player-avatar ${myProfileImage ? "has-image" : ""}`}>
-                    {myProfileImage ? <img src={myProfileImage} alt={`${nickname} 프로필`} /> : <WingMark />}
+                <span className={`player-avatar ${user!.profileImageUrl ? "has-image" : ""}`}>
+                    {user!.profileImageUrl ? <img src={user!.profileImageUrl} alt={`${user!.nickname} 프로필`} /> : <WingMark />}
                 </span>
                 <div>
                     <span>MY NICKNAME</span>
