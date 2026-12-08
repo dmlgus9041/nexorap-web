@@ -1,9 +1,17 @@
 import { useState } from "react";
 import PlayerEditForm from "./PlayerEditForm";
 import PlayerInfo from "./PlayerInfo";
+import { useAuth } from "../../hooks/useAuth";
+
 
 export default function PlayerCard({ onLogout }: { onLogout: () => void }) {
   const [isEditing, setIsEditing] = useState(false);
+  const { logout } = useAuth();
+
+  const handleLogout = () => {
+    logout();
+    onLogout();
+  }
 
   return (
     <section className="auth-card player-card" id="auth" aria-label="내 게임 정보">
@@ -15,7 +23,7 @@ export default function PlayerCard({ onLogout }: { onLogout: () => void }) {
               정보 수정
             </button>
           )}
-          <button className="player-logout" type="button" onClick={onLogout}>
+          <button className="player-logout" type="button" onClick={handleLogout}>
             로그아웃
           </button>
         </div>

@@ -709,7 +709,7 @@ footer {
   letter-spacing: -0.06em;
 }
 
-.signup-intro > p {
+.signup-intro>p {
   margin: 22px 0 0;
   color: #666574;
   font-size: 15px;
@@ -720,8 +720,19 @@ footer {
   gap: 15px;
 }
 
-.signup-card > .signup-prompt {
+.signup-card>.signup-prompt {
   margin: 18px 28px 26px;
+}
+
+
+@media (max-width: 400px) {
+  .desktop-game-actions {
+    display: none;
+  }
+
+  .mobile-notice {
+    display: flex;
+  }
 }
 
 @media (max-width: 900px) {
@@ -761,14 +772,6 @@ footer {
   .hero h1 {
     font-size: clamp(53px, 18vw, 88px);
     line-height: 0.84;
-  }
-
-  .desktop-game-actions {
-    display: none;
-  }
-
-  .mobile-notice {
-    display: flex;
   }
 
   .dashboard {

@@ -13,6 +13,11 @@ export default function HomePage({
   onLogin: () => void;
   onLogout: () => void;
 }) {
+  const downloadGame = () => {
+    window.location.href =
+      "http://218.155.134.52/game/Build.zip";
+  };
+
   return (
     <main className="site-shell">
       <Header />
@@ -31,13 +36,17 @@ export default function HomePage({
           <div className="play-actions">
             {isLoggedIn && (
               <div className="desktop-game-actions">
-                <button className="install-button" type="button">
+                <button className="install-button" type="button" onClick={downloadGame}>
                   게임 설치
                 </button>
-                <button className="primary-button" type="button">
+                <a
+                  className="primary-button"
+                  id="startGame"
+                  href="nexorap-game://start"
+                >
                   게임 실행
                   <span className="play-icon" aria-hidden="true" />
-                </button>
+                </a>
               </div>
             )}
             <div className="mobile-notice">
@@ -52,7 +61,7 @@ export default function HomePage({
 
         <aside className="dashboard" aria-label="계정 및 랭킹 정보">
           {isLoggedIn ? <PlayerCard onLogout={onLogout} /> : <LoginCard onLogin={onLogin} />}
-          <RankingCard />
+          {isLoggedIn && <RankingCard />}
         </aside>
       </div>
 
