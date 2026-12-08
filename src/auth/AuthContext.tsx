@@ -5,7 +5,9 @@ import api, { updateGameStartLink } from "../api/axios";
 
 // 사용자 정보 타입
 interface User {
-    [key: string]: unknown;
+    nickname: string;
+    email?: string;
+    profileImage?: string | null;
 }
 
 // API 에러 응답 타입
